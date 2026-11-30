@@ -24,6 +24,9 @@ advance in `0.0.1` steps in lockstep with the Crypto Service ecosystem.
   against OSV on every change and weekly.
 - CI builds and tests with the recommended compiler hardening flags on
   GCC and Clang (`gcc-hardened`, `clang-hardened`).
+- A libFuzzer target and seed corpus for the `Retry-After` header
+  parser (`fuzz/retry_after_fuzzer.cpp`), keeping IMF-fixdates past the
+  year 2262 free of nanosecond clock overflow.
 - `SPDX-FileCopyrightText` in every source file beside its licence
   identifier.
 

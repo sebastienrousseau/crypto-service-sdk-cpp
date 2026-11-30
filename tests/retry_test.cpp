@@ -88,6 +88,9 @@ TEST(Retry, RetryAfterValues) {
   EXPECT_EQ(detail::retry_after("1234567890", now), milliseconds::max());
   EXPECT_EQ(detail::retry_after("Sun, 06 Nov 1994 08:49:40 GMT", now), milliseconds(3000));
   EXPECT_EQ(detail::retry_after("Sun, 06 Nov 1994 08:49:30 GMT", now), milliseconds(0));
+  EXPECT_EQ(detail::retry_after("Sun, 06 Nov 9999 08:49:37 GMT", now),
+            milliseconds(252613382400000LL));
+  EXPECT_EQ(detail::retry_after("Sun, 01 Jan 0001 00:00:00 GMT", now), milliseconds(0));
   EXPECT_FALSE(detail::retry_after("", now));
   EXPECT_FALSE(detail::retry_after(".5", now));
   EXPECT_FALSE(detail::retry_after("1.x", now));

@@ -40,7 +40,7 @@ install.
 | Coverage (`ci.yml`, `coverage`) | `make coverage` (clang: `CC=clang CXX=clang++`) | 100% of lines and branch outcomes in `include/` and `src/` |
 | Conformance kit, examples, README snippets, benchmark smoke (`ci.yml`, `conformance`) | `make regression`, or by hand: start a server, then `make conformance examples readme-snippets bench` | All 119 vectors and the typed tests against crypto-server at `ci/server.ref`, every example, every README code block, every benchmark runs |
 | API breakage (`ci.yml`, `api`) | `scripts/api-check.sh <last-tag>` (Linux) | Source compatibility with the last release ([ADR 0005](docs/adr/0005-source-compatibility-not-abi-stability.md)) |
-| libFuzzer (`fuzz.yml`) | `make fuzz CXX=clang++ FUZZ_SECONDS=60` (not Apple clang) | Success-response decoding and problem parsing under ASan and UBSan |
+| libFuzzer (`fuzz.yml`) | `make fuzz CXX=clang++ FUZZ_SECONDS=60` (not Apple clang) | Success-response decoding, problem parsing and `Retry-After` under ASan and UBSan |
 | Markdown, spelling, licences, README shape, links (`docs-lint.yml`) | `npx markdownlint-cli2 "**/*.md"`, `codespell`, `reuse lint`, `scripts/readme-check.sh`, `lychee --offline '**/*.md'` | Style, typos, SPDX on every file, the README template, intra-repo links |
 | Manual (`manual.yml`) | `make docs` | Doxygen with warnings as errors, then `mkdocs build --strict` |
 | Known vulnerabilities in the pinned archives (`osv.yml`, also weekly) | `python3 scripts/osv-check.py` | OSV has no advisory for the nlohmann/json, GoogleTest or Google Benchmark release a CMake file pins |

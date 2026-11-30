@@ -8,8 +8,6 @@
 #include "problem.hpp"
 
 #include <array>
-#include <cctype>
-#include <cstddef>
 #include <optional>
 #include <string>
 #include <string_view>
@@ -18,6 +16,7 @@
 #include "crypto_service/client.hpp"
 #include "crypto_service/errors.hpp"
 #include "crypto_service/transport.hpp"
+#include "text.hpp"
 
 namespace crypto_service {
 namespace {
@@ -35,19 +34,6 @@ std::string printable(std::string text) {
     }
   }
   return text;
-}
-
-bool iequals(std::string_view a, std::string_view b) {
-  if (a.size() != b.size()) {
-    return false;
-  }
-  for (std::size_t i = 0; i < a.size(); ++i) {
-    if (std::tolower(static_cast<unsigned char>(a[i])) !=
-        std::tolower(static_cast<unsigned char>(b[i]))) {
-      return false;
-    }
-  }
-  return true;
 }
 
 // Reason phrases for the statuses an API client meets; others get a
@@ -127,7 +113,7 @@ Problem from_body(json body, long status) {
 
 std::optional<std::string> HttpResponse::header(std::string_view name) const {
   for (const auto& [key, value] : headers) {
-    if (iequals(key, name)) {
+    if (detail::iequals(key, name)) {
       return value;
     }
   }

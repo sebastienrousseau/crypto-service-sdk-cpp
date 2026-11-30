@@ -8,7 +8,6 @@
 
 #include <algorithm>
 #include <array>
-#include <cctype>
 #include <chrono>
 #include <cstddef>
 #include <cstdint>
@@ -21,6 +20,7 @@
 
 #include "crypto_service/errors.hpp"
 #include "crypto_service/version.hpp"
+#include "text.hpp"
 
 namespace crypto_service {
 namespace detail {
@@ -121,13 +121,8 @@ void append_hex(std::string& out, std::mt19937_64& engine, std::size_t bytes) {
 }
 
 bool has_header(const Headers& headers, std::string_view name) {
-  return std::any_of(headers.begin(), headers.end(), [name](const auto& header) {
-    return std::equal(header.first.begin(), header.first.end(), name.begin(), name.end(),
-                      [](char a, char b) {
-                        return std::tolower(static_cast<unsigned char>(a)) ==
-                               std::tolower(static_cast<unsigned char>(b));
-                      });
-  });
+  return std::any_of(headers.begin(), headers.end(),
+                     [name](const auto& header) { return iequals(header.first, name); });
 }
 
 void check_route(const Route& route) {
@@ -139,10 +134,17 @@ void check_route(const Route& route) {
           "method must be an upper-case HTTP method name");
 }
 
+// An RFC 9110 field name: one or more token characters (`tchar`).
+bool is_token(std::string_view text) {
+  static constexpr std::string_view kTchar =
+      "!#$%&'*+-.^_`|~0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+  return !text.empty() && text.find_first_not_of(kTchar) == std::string_view::npos;
+}
+
 void append_extra(Headers& headers, const Headers& extra) {
   for (const auto& [name, value] : extra) {
-    require(!name.empty() && !has_control(name) && !has_control(value),
-            "header names and values must not contain control characters");
+    require(is_token(name), "header name must be an HTTP token");
+    require(!has_control(value), "header value must not contain control characters");
     headers.emplace_back(name, value);
   }
 }

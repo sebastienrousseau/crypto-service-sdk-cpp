@@ -192,7 +192,12 @@ TEST(Settings, BuildRejectsBadPathsMethodsAndHeaders) {
   EXPECT_THROW(build("get", "/", {}), std::invalid_argument);
   EXPECT_THROW(build("GET", "/", {{"", "v"}}), std::invalid_argument);
   EXPECT_THROW(build("GET", "/", {{"X\r", "v"}}), std::invalid_argument);
+  EXPECT_THROW(build("GET", "/", {{"X:Y", "v"}}), std::invalid_argument);
+  EXPECT_THROW(build("GET", "/", {{"X Y", "v"}}), std::invalid_argument);
+  EXPECT_THROW(build("GET", "/", {{"X(", "v"}}), std::invalid_argument);
   EXPECT_THROW(build("GET", "/", {{"X", "v\n"}}), std::invalid_argument);
+  const HttpRequest ok = build("GET", "/", {{"X-Request-Id", "req-1"}});
+  EXPECT_EQ(HttpResponse({0, "", ok.headers}).header("X-Request-Id"), "req-1");
 }
 
 TEST(Settings, TraceparentsDiffer) {

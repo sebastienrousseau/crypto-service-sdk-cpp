@@ -167,10 +167,10 @@ TEST(CurlMultiTransport, TimeoutRefusalAndBadOption) {
     EXPECT_TRUE(e.timed_out());
   }
   AsyncClient refused(options_for(closed_port_url()));
-  EXPECT_THROW(refused.health().get(), TransportError);
+  EXPECT_THROW((void)refused.health().get(), TransportError);
   RawRequest request;
   request.path = "/" + std::string(std::size_t{9} * 1024 * 1024, 'a');
-  EXPECT_THROW(refused.request(request).get(), TransportError);
+  EXPECT_THROW((void)refused.request(request).get(), TransportError);
 }
 
 TEST(CurlMultiTransport, CancelAndDestroyWithTransfersInFlight) {
@@ -182,9 +182,9 @@ TEST(CurlMultiTransport, CancelAndDestroyWithTransfersInFlight) {
   auto destroyed = client->hash({});
   std::this_thread::sleep_for(milliseconds(100));
   source.cancel();
-  EXPECT_THROW(cancelled.get(), CancelledError);
+  EXPECT_THROW((void)cancelled.get(), CancelledError);
   client.reset();
-  EXPECT_THROW(destroyed.get(), CancelledError);
+  EXPECT_THROW((void)destroyed.get(), CancelledError);
 }
 
 TEST(CurlMultiTransport, DirectUse) {

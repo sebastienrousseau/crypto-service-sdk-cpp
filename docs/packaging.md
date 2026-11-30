@@ -28,9 +28,6 @@ cmake --build build
 cmake --install build --prefix /opt/crypto-service
 ```
 
-The commands name the version `main` prepares; until it is released,
-use the newest release (`0.0.40`).
-
 The archive and the SBOM can be rebuilt from the signed tag and
 compared with `SHA256SUMS` ([reproducing a release](REPRODUCING.md)).
 

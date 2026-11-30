@@ -50,8 +50,10 @@ std::optional<milliseconds> delta_seconds(std::string_view value) {
   return milliseconds(ms);
 }
 
-// An IMF-fixdate ("Sun, 06 Nov 1994 08:49:37 GMT") as a time point.
-std::optional<std::chrono::system_clock::time_point> http_date(std::string_view value) {
+// An IMF-fixdate ("Sun, 06 Nov 1994 08:49:37 GMT") as seconds from the
+// Unix epoch: kept in seconds rather than system_clock::time_point so
+// years past 2262 cannot overflow a nanosecond duration under UBSan.
+std::optional<std::chrono::seconds> http_date(std::string_view value) {
   std::tm parts{};
   std::istringstream in{std::string(value)};
   in.imbue(std::locale::classic());
@@ -64,7 +66,7 @@ std::optional<std::chrono::system_clock::time_point> http_date(std::string_view 
 #else
   const std::time_t seconds = timegm(&parts);
 #endif
-  return std::chrono::system_clock::from_time_t(seconds);
+  return std::chrono::seconds(seconds);
 }
 
 bool transient(long status) { return status == 429 || status == 503 || status == 504; }
@@ -92,7 +94,9 @@ std::optional<milliseconds> retry_after(std::string_view value,
   if (!date) {
     return std::nullopt;
   }
-  return std::max(milliseconds(0), std::chrono::duration_cast<milliseconds>(*date - now));
+  const auto target = std::chrono::duration_cast<milliseconds>(*date);
+  const auto current = std::chrono::duration_cast<milliseconds>(now.time_since_epoch());
+  return std::max(milliseconds(0), target - current);
 }
 
 std::optional<milliseconds> delay_after_error(int attempt, const RetryOptions& retry,

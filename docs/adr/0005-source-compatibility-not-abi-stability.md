@@ -42,6 +42,9 @@ binary report is informational. The CI `api` job runs it against the
 last `v*` tag. Until the first tag exists it runs against `main` for
 information only and passes.
 
+*2026-11-30:* The gate has been live since `v0.0.40`, and the pre-tag
+fallback in `ci.yml` has been removed.
+
 ## Consequences
 
 - A removed or renamed function, type or member, or a changed

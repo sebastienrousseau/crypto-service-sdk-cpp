@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: Apache-2.0 OR MIT
 # SPDX-FileCopyrightText: 2026 Sebastien Rousseau
 #
-# Fuzz targets for success-response decoding and problem parsing, built only with
-# CRYPTO_SERVICE_SDK_BUILD_FUZZERS=ON. The libfuzzer engine needs clang's
+# Fuzz targets for success-response decoding, problem parsing and Retry-After,
+# built only with CRYPTO_SERVICE_SDK_BUILD_FUZZERS=ON. The libfuzzer engine needs clang's
 # -fsanitize=fuzzer and instruments the SDK for coverage; the standalone
 # engine links a replay main instead, for compilers without libFuzzer.
 # Add sanitizers through CMAKE_CXX_FLAGS and CMAKE_EXE_LINKER_FLAGS.
@@ -17,7 +17,7 @@ elseif(NOT CRYPTO_SERVICE_SDK_FUZZ_ENGINE STREQUAL "standalone")
   message(FATAL_ERROR "CRYPTO_SERVICE_SDK_FUZZ_ENGINE must be libfuzzer or standalone")
 endif()
 
-foreach(name response error)
+foreach(name response error retry_after)
   set(target crypto_service_fuzz_${name})
   add_executable(${target} ${name}_fuzzer.cpp)
   target_link_libraries(${target} PRIVATE crypto_service::sdk)

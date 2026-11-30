@@ -23,7 +23,7 @@ FUZZ_ARGS    ?= -DCRYPTO_SERVICE_SDK_BUILD_FUZZERS=ON -DCRYPTO_SERVICE_SDK_FUZZ_
 FUZZ_DIR     ?= build-fuzz
 FUZZ_SECONDS ?= 30
 FUZZ_FLAGS   ?= -fsanitize=address,undefined -fno-sanitize-recover=undefined
-FUZZ_TARGETS  = response error
+FUZZ_TARGETS  = response error retry_after
 COV_DIR      ?= build-coverage
 PKG_DIR      ?= build-package
 BENCH_DIR    ?= build-bench

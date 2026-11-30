@@ -14,7 +14,7 @@ first release of this SDK.
 | Version | Status | Receives security fixes? |
 | :--- | :--- | :--- |
 | `0.0.41` (latest) | Current | Yes |
-| `0.0.40` | Previous | Until 0.0.41 is released |
+| `0.0.40` | Previous | No |
 | `main` | In development | Yes |
 
 ## Reporting a vulnerability

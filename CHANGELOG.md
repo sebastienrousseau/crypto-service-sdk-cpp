@@ -43,6 +43,10 @@ advance in `0.0.1` steps in lockstep with the Crypto Service ecosystem.
 
 ### Fixed
 
+- Extra request header names are now checked to be RFC 9110 HTTP tokens
+  (`tchar`), rejecting names with colons, spaces or other delimiters
+  with `std::invalid_argument` instead of producing a malformed header
+  line (security review finding F-08).
 - `ClientOptions::timeout` and `ClientOptions::deadline` are now
   rejected above 24 hours with `std::invalid_argument`. An unbounded
   deadline overflowed the `steady_clock` arithmetic of the call budget

@@ -134,10 +134,17 @@ void check_route(const Route& route) {
           "method must be an upper-case HTTP method name");
 }
 
+// An RFC 9110 field name: one or more token characters (`tchar`).
+bool is_token(std::string_view text) {
+  static constexpr std::string_view kTchar =
+      "!#$%&'*+-.^_`|~0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+  return !text.empty() && text.find_first_not_of(kTchar) == std::string_view::npos;
+}
+
 void append_extra(Headers& headers, const Headers& extra) {
   for (const auto& [name, value] : extra) {
-    require(!name.empty() && !has_control(name) && !has_control(value),
-            "header names and values must not contain control characters");
+    require(is_token(name), "header name must be an HTTP token");
+    require(!has_control(value), "header value must not contain control characters");
     headers.emplace_back(name, value);
   }
 }

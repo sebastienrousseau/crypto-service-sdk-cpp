@@ -7,7 +7,10 @@ All notable changes to this project are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions
 advance in `0.0.1` steps in lockstep with the Crypto Service ecosystem.
 
-## [0.0.41] - Unreleased
+## [0.0.41] - 2026-11-30
+
+In lockstep with crypto-service 0.0.41, tested against crypto-server at
+commit `a80399e` (`ci/server.ref`).
 
 ### Added
 
@@ -35,6 +38,12 @@ advance in `0.0.1` steps in lockstep with the Crypto Service ecosystem.
 - The release SBOM's `serialNumber` is derived from its content, so a
   rebuild gives the same bytes; the release workflow builds the files
   twice and compares them.
+- `detail::iequals` in `src/text.hpp` is shared by request header
+  inspection and `HttpResponse::header`.
+- The CI API compatibility job now requires a reachable `v*` tag instead
+  of falling back to an informational run against `main`.
+- Pinned `ci/server.ref` to `crypto-service` `v0.0.41` (`a80399e`) and
+  updated workflow actions and manual build dependencies.
 
 ### Security
 

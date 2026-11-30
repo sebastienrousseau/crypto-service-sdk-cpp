@@ -73,9 +73,6 @@ FetchContent_MakeAvailable(crypto_service_sdk)
 target_link_libraries(your_app PRIVATE crypto_service::sdk)
 ```
 
-The snippets name the version `main` prepares; until its tag exists,
-use the newest release (`v0.0.40`).
-
 **`add_subdirectory`** on a checkout works the same way. Tests, examples
 and install rules are only generated when the SDK is the top-level
 project.

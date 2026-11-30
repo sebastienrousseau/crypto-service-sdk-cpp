@@ -24,7 +24,7 @@ each release is tested against the crypto-server commit recorded in
 | Version | Status | Supported |
 | :--- | :--- | :--- |
 | `0.0.41` (latest) | Current | Yes |
-| `0.0.40` | Previous | Until 0.0.41 is released |
+| `0.0.40` | Previous | No |
 | `main` | In development | Yes |
 
 ## Questions and bugs

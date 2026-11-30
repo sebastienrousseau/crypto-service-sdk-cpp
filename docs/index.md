@@ -22,8 +22,7 @@ target_link_libraries(your_app PRIVATE crypto_service::sdk)
 ```
 
 Or install it and use `find_package(crypto_service_sdk 0.0.41 CONFIG)`;
-see [Packaging](packaging.md). The snippets name the version `main`
-prepares; until its tag exists, use the newest release (`v0.0.40`).
+see [Packaging](packaging.md).
 
 ## Quick start
 

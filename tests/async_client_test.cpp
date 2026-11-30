@@ -88,9 +88,9 @@ TEST(AsyncClient, ErrorsReachTheFuture) {
   auto api = client->hash({});
   auto transport = client->hash({});
   auto shape = client->hash({});
-  EXPECT_THROW(api.get(), ApiError);
-  EXPECT_THROW(transport.get(), TransportError);
-  EXPECT_THROW(shape.get(), TransportError);
+  EXPECT_THROW((void)api.get(), ApiError);
+  EXPECT_THROW((void)transport.get(), TransportError);
+  EXPECT_THROW((void)shape.get(), TransportError);
 }
 
 TEST(AsyncClient, RetriesOnTimers) {
@@ -107,7 +107,7 @@ TEST(AsyncClient, StatefulCallsAreNotRetriedAfterALostConnection) {
   auto state = std::make_shared<FakeState>();
   state->push(kit::failing(TransportError("reset")));
   auto client = make(state, retrying(3));
-  EXPECT_THROW(client->ml_kem_generate_key_pair().get(), TransportError);
+  EXPECT_THROW((void)client->ml_kem_generate_key_pair().get(), TransportError);
   EXPECT_EQ(state->seen().size(), 1U);
 }
 
@@ -115,7 +115,7 @@ TEST(AsyncClient, TransportCancellationIsNotRetried) {
   auto state = std::make_shared<FakeState>();
   state->push(kit::failing(CancelledError("aborted")));
   auto client = make(state, retrying(3));
-  EXPECT_THROW(client->hash({}).get(), CancelledError);
+  EXPECT_THROW((void)client->hash({}).get(), CancelledError);
 }
 
 TEST(AsyncClient, RefusedStartIsATransportError) {
@@ -132,7 +132,7 @@ TEST(AsyncClient, RedirectsAreRefused) {
   auto state = std::make_shared<FakeState>();
   state->push(kit::reply(301, ""));
   auto client = make(state);
-  EXPECT_THROW(client->hash({}).get(), TransportError);
+  EXPECT_THROW((void)client->hash({}).get(), TransportError);
 }
 
 TEST(AsyncClient, DeadlineEndsWaitingRetries) {
@@ -143,7 +143,7 @@ TEST(AsyncClient, DeadlineEndsWaitingRetries) {
   options.deadline = milliseconds(30);
   auto client = make(state, options);
   // Retry-After 50 ms would pass the 30 ms deadline: the 503 is final.
-  EXPECT_THROW(client->hash({}).get(), ApiError);
+  EXPECT_THROW((void)client->hash({}).get(), ApiError);
 }
 
 // A call queued while the loop thread is held (in a slow start) for
@@ -179,7 +179,7 @@ TEST(AsyncClient, DeadlinePassedWhileWaitingReportsTheLastOutcome) {
   auto retried = client->hash({});
   std::this_thread::sleep_for(milliseconds(20));
   auto holder = client->hash({});
-  EXPECT_THROW(retried.get(), ApiError);
+  EXPECT_THROW((void)retried.get(), ApiError);
   EXPECT_EQ(holder.get().length, 1);
   EXPECT_EQ(state->seen().size(), 2U);
 }
@@ -198,8 +198,8 @@ TEST(AsyncClient, DeadlinePassedWhileWaitingReportsTheLastError) {
   auto retried = client->hash({});
   std::this_thread::sleep_for(milliseconds(5));
   auto holder = client->hash({});
-  EXPECT_THROW(retried.get(), TransportError);
-  EXPECT_THROW(holder.get(), TransportError);
+  EXPECT_THROW((void)retried.get(), TransportError);
+  EXPECT_THROW((void)holder.get(), TransportError);
 }
 
 TEST(AsyncClient, CancelTokenEndsAHangingCall) {
@@ -210,7 +210,7 @@ TEST(AsyncClient, CancelTokenEndsAHangingCall) {
   auto future = client->hash({}, {source.token()});
   std::this_thread::sleep_for(milliseconds(20));
   source.cancel();
-  EXPECT_THROW(future.get(), CancelledError);
+  EXPECT_THROW((void)future.get(), CancelledError);
   const std::lock_guard<std::mutex> lock(state->mutex);
   EXPECT_EQ(state->cancelled.size(), 1U);
 }
@@ -227,7 +227,7 @@ TEST(AsyncClient, ResultAfterCancelIsDropped) {
   auto cancelled = client.hash({}, {source.token()});
   std::this_thread::sleep_for(milliseconds(20));
   source.cancel();
-  EXPECT_THROW(cancelled.get(), CancelledError);
+  EXPECT_THROW((void)cancelled.get(), CancelledError);
   // The late result was queued before this call started, so it has been
   // polled (and dropped) by the time this one ends.
   EXPECT_EQ(client.hash({}).get().length, 1);
@@ -247,7 +247,7 @@ TEST(AsyncClient, CancelTokenEndsAWaitingRetry) {
   auto future = client->hash({}, {source.token()});
   std::this_thread::sleep_for(milliseconds(20));
   source.cancel();
-  EXPECT_THROW(future.get(), CancelledError);
+  EXPECT_THROW((void)future.get(), CancelledError);
   const std::lock_guard<std::mutex> lock(state->mutex);
   EXPECT_TRUE(state->cancelled.empty());
 }
@@ -261,8 +261,8 @@ TEST(AsyncClient, DestructionCancelsCallsInFlight) {
   auto raw = client->request(RawRequest{});
   std::this_thread::sleep_for(milliseconds(20));
   client.reset();
-  EXPECT_THROW(first.get(), CancelledError);
-  EXPECT_THROW(raw.get(), CancelledError);
+  EXPECT_THROW((void)first.get(), CancelledError);
+  EXPECT_THROW((void)raw.get(), CancelledError);
 }
 
 TEST(AsyncClient, DestructionRightAfterSubmitting) {

@@ -360,11 +360,11 @@ jobs:
         id: baseline
         run: |
           tag=$(git describe --tags --abbrev=0 --match 'v*' HEAD 2>/dev/null || true)
-          echo "tag=$tag" >> "$GITHUB_OUTPUT"
           if [ -z "$tag" ]; then
-            echo "No v* tag yet: the gate starts with the first release (docs/adr/0005)."
-            echo "Until then the check runs against main for information only."
+            echo "No v* release tag is reachable from HEAD" >&2
+            exit 1
           fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
 
       - name: Install abi-dumper, abi-compliance-checker and libcurl headers
         run: |
@@ -373,16 +373,9 @@ jobs:
             abi-dumper abi-compliance-checker universal-ctags libcurl4-openssl-dev
 
       - name: Source compatibility with the last tag (the gate)
-        if: steps.baseline.outputs.tag != ''
         env:
           BASELINE: ${{ steps.baseline.outputs.tag }}
         run: scripts/api-check.sh "$BASELINE"
-
-      # No tag yet: exercise the same check against main so the tooling is
-      # known to work before it gates; its result does not fail the job.
-      - name: Compatibility with main (informational, no tag yet)
-        if: steps.baseline.outputs.tag == ''
-        run: scripts/api-check.sh "$(git merge-base HEAD origin/main)" || echo "informational only"
 
       - name: Upload the compatibility reports
         if: always()

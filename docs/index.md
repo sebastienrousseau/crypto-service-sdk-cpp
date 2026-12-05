@@ -16,12 +16,12 @@ include(FetchContent)
 FetchContent_Declare(
   crypto_service_sdk
   GIT_REPOSITORY https://github.com/sebastienrousseau/crypto-service-sdk-cpp.git
-  GIT_TAG        v0.0.41)
+  GIT_TAG        v0.0.42)
 FetchContent_MakeAvailable(crypto_service_sdk)
 target_link_libraries(your_app PRIVATE crypto_service::sdk)
 ```
 
-Or install it and use `find_package(crypto_service_sdk 0.0.41 CONFIG)`;
+Or install it and use `find_package(crypto_service_sdk 0.0.42 CONFIG)`;
 see [Packaging](packaging.md).
 
 ## Quick start

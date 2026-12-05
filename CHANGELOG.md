@@ -10,11 +10,11 @@ advance in `0.0.1` steps in lockstep with the Crypto Service ecosystem.
 ## [0.0.42] - 2026-12-05
 
 In lockstep with crypto-service 0.0.42, tested against crypto-server at
-commit `eaa8100` (`ci/server.ref`).
+commit `f70ed91` (`ci/server.ref`).
 
 ### Changed
 
-- Pinned `ci/server.ref` to `crypto-service` `main` at `eaa8100`. The
+- Pinned `ci/server.ref` to `crypto-service` `v0.0.42` (`f70ed91`). The
   OpenAPI contract and the conformance kit are unchanged from 0.0.41,
   so the client API and the vendored `conformance/` are unchanged;
   nothing else changed beyond the version.
